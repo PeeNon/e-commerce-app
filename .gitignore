@@ -41,3 +41,4 @@ build/
 ### Local workspace ###
 .idea/
 /e-commerce-app/
+/services/e-commerce-app/
