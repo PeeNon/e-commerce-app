@@ -25,7 +25,7 @@ public class ProductController {
         return ResponseEntity.ok(service.purchaseProduct(request));
     }
 
-    @GetMapping("/${product-id}")
+    @GetMapping("/{product-id}")
     public ResponseEntity<ProductResponse> findById(@PathVariable("product-id") Integer productId) {
         return ResponseEntity.ok(service.findById(productId));
     }

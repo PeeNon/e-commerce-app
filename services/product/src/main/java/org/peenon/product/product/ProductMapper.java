@@ -1,7 +1,9 @@
 package org.peenon.product.product;
 
 import org.peenon.product.category.Category;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ProductMapper {
 
     public Product toProduct(ProductRequest request) {
