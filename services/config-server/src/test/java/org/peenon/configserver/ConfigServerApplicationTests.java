@@ -1,4 +1,4 @@
-package com.peenon.config_server;
+package org.peenon.configserver;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
