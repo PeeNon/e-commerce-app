@@ -8,6 +8,8 @@ import org.peenon.order.exception.BusinessException;
 import org.peenon.order.kafka.OrderConfirmation;
 import org.peenon.order.kafka.OrderProducer;
 import org.peenon.order.orderline.OrderLineRequest;
+import org.peenon.order.payment.PaymentClient;
+import org.peenon.order.payment.PaymentRequest;
 import org.peenon.order.product.ProductClient;
 import org.peenon.order.product.PurchaseRequest;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,7 @@ public class OrderService {
     private final OrderMapper mapper;
     private final OrderLineService orderLineService;
     private final OrderProducer orderProducer;
+    private final PaymentClient paymentClient;
 
     public Integer createOrder(OrderRequest request) {
         // check the customer --> OpenFeign
@@ -45,9 +48,18 @@ public class OrderService {
             );
         }
 
-        // TODO start payment process
+        // start payment process
+        var paymentRequest = new PaymentRequest(
+                request.amount(),
+                request.paymentMethod(),
+                order.getId(),
+                order.getReference(),
+                customer
+        );
+        paymentClient.requestOrderPayment(paymentRequest);
 
-        // TODO send the order confirmation ---> notification-ms (kafka)
+
+        // send the order confirmation ---> notification-ms (kafka)
 
         orderProducer.sendOrderConfirmation(
                 new OrderConfirmation(
